@@ -1,7 +1,7 @@
 # Odigma Notes installer for Windows (x64).
 $ErrorActionPreference = 'Stop'
-$url = 'https://github.com/ram6363/odigma-notes-releases/releases/download/v0.5.0/OdigmaNotes-0.5.0-Windows-Setup.exe'
-$sha = '8BF4C761D8BADD743FA75E8481FC208223AA8C2E62939AFF20405D2B839DE844'
+$url = 'https://github.com/ram6363/odigma-notes-releases/releases/download/v0.6.0/OdigmaNotes-0.6.0-Windows-Setup.exe'
+$sha = '2B41EF8E844223D5DF6A1435B10DFE0731C0CAEADDFE34AC8E90BAC71350173A'
 $exe = Join-Path $env:TEMP 'OdigmaNotes-Setup.exe'
 
 Write-Host 'Downloading Odigma Notes...'

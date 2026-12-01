@@ -1,8 +1,8 @@
 #!/bin/bash
 # Odigma Notes installer for Linux x64 (Ubuntu 24.04 or newer).
 set -euo pipefail
-URL="https://github.com/ram6363/odigma-notes-releases/releases/download/v0.5.0/OdigmaNotes-0.5.0-Linux-x64.tar.gz"
-SHA="49369e9aafb21a34c2b5d1e84bb00adea6081227544c2aa6782db835dfacd612"
+URL="https://github.com/ram6363/odigma-notes-releases/releases/download/v0.6.0/OdigmaNotes-0.6.0-Linux-x64.tar.gz"
+SHA="c3ab5e9d590fd4d15f35b070389218ecc9f32117f96c0c0d4cb132315bacf64d"
 DEST="$HOME/.local/opt/odigma-notes"
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 
