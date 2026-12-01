@@ -1,8 +1,8 @@
 #!/bin/bash
 # Odigma Notes installer for Apple Silicon Macs.
 set -euo pipefail
-URL="https://github.com/ram6363/odigma-notes-releases/releases/download/v0.6.0/OdigmaNotes-0.6.0-Mac-AppleSilicon.dmg"
-SHA="ca551e4d9900ecbda15c4c0ec8c6045b4ff71efcea15b378bb111f190abafe78"
+URL="https://github.com/ram6363/odigma-notes-releases/releases/download/v0.6.2/OdigmaNotes-0.6.2-Mac-AppleSilicon.dmg"
+SHA="31cd91d1b05d8c15ba530da6d278494802ea32f6e31fa6ad9100e5ff9baa3dfa"
 APP="Odigma Notes.app"
 
 [ "$(uname -m)" = "arm64" ] || { echo "This build is for Apple Silicon (M1-M4) Macs only."; exit 1; }
