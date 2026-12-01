@@ -20,6 +20,22 @@ try {
     throw 'Download check failed (SHA-256 mismatch). Nothing was installed.'
   }
 
+  # The transcription and AI engines need Microsoft's Visual C++ runtime (MSVCP140.dll).
+  $vc = Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64' -ErrorAction SilentlyContinue
+  if (-not ($vc -and $vc.Installed -eq 1)) {
+    Write-Host 'Installing the Microsoft Visual C++ runtime (one time)...'
+    $vcExe = Join-Path $tmp 'vc_redist.x64.exe'
+    Invoke-WebRequest -Uri 'https://aka.ms/vs/17/release/vc_redist.x64.exe' -OutFile $vcExe -UseBasicParsing
+    $sig = Get-AuthenticodeSignature -LiteralPath $vcExe
+    if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'Microsoft Corporation') {
+      Remove-Item -LiteralPath $vcExe -Force -ErrorAction SilentlyContinue
+      throw 'The Visual C++ runtime download was not signed by Microsoft. Install it from https://aka.ms/vs/17/release/vc_redist.x64.exe'
+    }
+    $v = Start-Process -FilePath $vcExe -ArgumentList '/install','/quiet','/norestart' -Wait -PassThru -Verb RunAs
+    Remove-Item -LiteralPath $vcExe -Force -ErrorAction SilentlyContinue
+    if ($v.ExitCode -notin 0, 1638, 3010) { throw "The Visual C++ runtime did not install (code $($v.ExitCode))." }
+  }
+
   Write-Host 'Installing...'
   $p = Start-Process -FilePath $exe -ArgumentList '/S' -Wait -PassThru
   if ($p.ExitCode -ne 0) { throw "The installer stopped with code $($p.ExitCode). Nothing was changed." }
