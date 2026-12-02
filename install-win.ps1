@@ -1,7 +1,7 @@
 # Odigma Notes installer for Windows (x64).
 $ErrorActionPreference = 'Stop'
-$url = 'https://github.com/ram6363/odigma-notes-releases/releases/download/v0.6.2/OdigmaNotes-0.6.2-Windows-Setup.exe'
-$sha = '3EF86BA360661955DBA4E2962487AF4B17FB3F8903E4F93B2EBFD7F2CBE67CFA'
+$url = 'https://github.com/ram6363/odigma-notes-releases/releases/download/v0.6.3/OdigmaNotes-0.6.3-Windows-Setup.exe'
+$sha = '87E9980D98D6367D6F981F66A8D877B0A32864BD715F331311A4E8F5483127C8'
 # Long form of the temp folder: $env:TEMP can be an 8.3 short name (C:\Users\RAHULR~1\...).
 $tmp = (Get-Item -LiteralPath $env:TEMP).FullName
 $exe = Join-Path $tmp ('OdigmaNotes-Setup-' + [guid]::NewGuid().ToString('N') + '.exe')
